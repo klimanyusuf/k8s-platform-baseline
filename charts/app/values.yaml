@@ -1,0 +1,27 @@
+image:
+  repository: ghcr.io/example/app
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 3
+
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { cpu: 500m, memory: 256Mi }
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  minAvailable: 2
+
+service:
+  port: 80
+  targetPort: 8080
+
+probes:
+  path: /healthz
+  initialDelaySeconds: 5
